@@ -1,0 +1,302 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 30px;
+    color: #1e293b;
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+body > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+h2 {
+    text-align: center;
+    color: #1e40af;
+    margin: 35px 0 20px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+.dashboard-card {
+    flex: 1;
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 5px solid #2563eb;
+}
+
+.dashboard-card h3 {
+    color: #475569;
+    font-size: 17px;
+}
+
+.dashboard-card p {
+    color: #2563eb;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* REGISTRATION FORM */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 13px 20px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+/* STUDENT TABLE */
+table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+select {
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+
+
+/* SMALLER AND COMPACT DESIGN */
+
+body {
+    padding: 15px;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 22px 0 12px;
+}
+
+.dashboard {
+    max-width: 750px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: 12px;
+}
+
+.dashboard-card h3 {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.dashboard-card p {
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+form {
+    max-width: 380px;
+    padding: 18px;
+}
+
+input {
+    padding: 9px;
+    font-size: 13px;
+}
+
+button {
+    padding: 10px;
+    font-size: 14px;
+}
+
+table {
+    max-width: 750px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 9px;
+}
+
+select {
+    padding: 6px;
+    font-size: 12px;
+}
+
+/* EXTRA COMPACT DESIGN */
+
+body {
+    padding: 10px;
+}
+
+h1 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+body > p {
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 16px;
+    margin: 15px 0 10px;
+}
+
+.dashboard {
+    max-width: 600px;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card {
+    padding: 8px;
+    border-top-width: 3px;
+    border-radius: 7px;
+}
+
+.dashboard-card h3 {
+    font-size: 11px;
+    margin: 3px 0;
+}
+
+.dashboard-card p {
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+form {
+    max-width: 320px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+label {
+    font-size: 12px;
+}
+
+input {
+    padding: 7px;
+    font-size: 12px;
+}
+
+button {
+    padding: 8px;
+    font-size: 12px;
+}
+
+table {
+    max-width: 600px;
+    margin: 12px auto;
+    font-size: 11px;
+}
+
+th, td {
+    padding: 7px;
+}
+
+select {
+    padding: 5px;
+    font-size: 11px;
+}

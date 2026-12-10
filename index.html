@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Attendance System</h1>
+    <p>Welcome to the Student Attendance Management System.</p>
+
+    <h2>Attendance Dashboard</h2>
+
+    <div class="dashboard">
+        <div class="dashboard-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Present Students</h3>
+            <p id="presentStudents">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Absent Students</h3>
+            <p id="absentStudents">0</p>
+        </div>
+    </div>
+
+    <h2>Register Student</h2>
+
+    <form id="studentForm">
+        <label>Student Name:</label>
+        <input type="text" id="studentName"
+               placeholder="Enter student name" required>
+
+        <br><br>
+
+        <label>Student ID:</label>
+        <input type="text" id="studentId"
+               placeholder="Enter student ID" required>
+
+        <br><br>
+
+        <button type="submit">Register Student</button>
+    </form>
+
+    <h2>Registered Students</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+    </table>
+
+    <script>
+        const studentForm = document.getElementById('studentForm');
+        const studentList = document.getElementById('studentList');
+
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+
+        // Update dashboard numbers
+        function updateDashboard() {
+            document.getElementById('totalStudents').textContent =
+                students.length;
+
+            document.getElementById('presentStudents').textContent =
+                students.filter(student =>
+                    student.attendance === 'Present'
+                ).length;
+
+            document.getElementById('absentStudents').textContent =
+                students.filter(student =>
+                    student.attendance === 'Absent'
+                ).length;
+        }
+
+        // Display students
+        function displayStudents() {
+            studentList.innerHTML = '';
+
+            students.forEach(function(student) {
+                const row = document.createElement('tr');
+
+                const idCell = document.createElement('td');
+                idCell.textContent = student.id;
+
+                const nameCell = document.createElement('td');
+                nameCell.textContent = student.name;
+
+                const attendanceCell = document.createElement('td');
+                const attendanceSelect = document.createElement('select');
+
+                ['Not Marked', 'Present', 'Absent'].forEach(function(status) {
+                    const option = document.createElement('option');
+                    option.value = status;
+                    option.textContent = status;
+                    attendanceSelect.appendChild(option);
+                });
+
+                attendanceSelect.value = student.attendance || 'Not Marked';
+
+                attendanceSelect.addEventListener('change', function() {
+                    student.attendance = attendanceSelect.value;
+                    saveStudents();
+                    updateDashboard();
+                });
+
+                attendanceCell.appendChild(attendanceSelect);
+
+                row.appendChild(idCell);
+                row.appendChild(nameCell);
+                row.appendChild(attendanceCell);
+
+                studentList.appendChild(row);
+            });
+
+            updateDashboard();
+        }
+
+        // Save students
+        function saveStudents() {
+            localStorage.setItem('students', JSON.stringify(students));
+        }
+
+        // Register a student
+        studentForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+            const id = document.getElementById('studentId').value.trim();
+
+            if (!name || !id) {
+                alert('Please enter student name and ID.');
+                return;
+            }
+
+            const existingStudent = students.find(function(student) {
+                return student.id.toLowerCase() === id.toLowerCase();
+            });
+
+            if (existingStudent) {
+                alert('This student ID is already registered.');
+                return;
+            }
+
+            students.push({
+                name: name,
+                id: id,
+                attendance: 'Not Marked'
+            });
+
+            saveStudents();
+            displayStudents();
+            studentForm.reset();
+
+            alert('Student registered successfully!');
+        });
+
+        // Display saved students when page loads
+        displayStudents();
+    </script>
+
+</body>
+</html>
